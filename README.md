@@ -7,8 +7,9 @@ postmarketOS style systems, aarch64 first). This repository holds the services/b
 a Qt 6/QML shell prototype (`shell/`) and a nested Smithay mobile compositor
 (`compositor/`). Everything is an early prototype. Internal flow-* names remain for compatibility.
 
-Goals: optimised for a phone (tiny daemons, idle means idle), a tile-based Start screen with Glaze Clay colours, optional Liquid Glass visuals (see
-[docs/liquid-glass.md](docs/liquid-glass.md)), and a clean crossover with
+Goals: optimised for a phone (tiny daemons, idle means idle), Windows Phone-inspired
+Start tiles in Glaze Clay colours (dark by default), optional Liquid Glass visuals (see
+[docs/liquid-glass.md](docs/liquid-glass.md)) and the other themes, and a clean crossover with
 [GlazeDE](https://github.com/kilnorg/GlazeDE) (the desktop sibling; KilnDesktop hands
 over to it when a phone is docked).
 
