@@ -5,4 +5,4 @@
 - Added a Windows Phone-inspired Start screen, retaining the existing app launch paths, search, gestures and selectable themes.
 - Matched GlazeDE's Clay palette (warm charcoal, cream and terracotta); dark mode is the default.
 - Fixed isolated IPC test sockets and deterministic session-order assertions (CI passed before merge).
-
+- Published the mobile overview at https://glaze.mandrusia.tech/mobile/.
