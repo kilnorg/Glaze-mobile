@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://flow.mandrusia.tech/">
 <link rel="canonical" href="https://flow.mandrusia.tech/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#171614">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,78 +31,59 @@
   </div>
 </header>
 
-<section class="banner">
-  <div class="wrap">
-    <h1>FlowDE</h1>
-    <p class="tagline">An early desktop environment for Linux phones, built with small Rust services, a Qt 6 shell, and desktop handover to GlazeDE.</p>
-  </div>
-</section>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>FlowDE</h1>
+      <p class="lead">An early desktop environment for Linux phones, pairing a Qt 6 shell with small Rust services and desktop handover to GlazeDE.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/kilnorg/Glaze-mobile">Browse source</a>
+        <a class="btn secondary" href="https://glaze.mandrusia.tech/mobile/">Open Glaze Mobile</a>
+      </div>
+      <div class="meta-row">
+        <div>Stage<strong>Early prototype</strong></div>
+        <div>Shell<strong>Qt 6 / QML</strong></div>
+        <div>Services<strong>Rust</strong></div>
+        <div>License<strong>MIT</strong></div>
+      </div>
+    </div>
+  </section>
 
-<main class="wrap layout">
-  <div class="col">
-    <section class="box">
-      <h2>About</h2>
-      <p>FlowDE (developed in the <a href="https://github.com/kilnorg/Glaze-mobile">Glaze-mobile</a> repository) is an experimental mobile environment for Linux phones running Debian, Fedora, or postmarketOS.</p>
-      <p>Each piece (lock screen, notifications, wallpapers, login, and docking) runs as its own small service so you can swap parts out or turn them off. Plug the phone into a monitor and KilnDesktop launches the full <a href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a> desktop.</p>
-    </section>
+  <section class="band">
+    <div class="wrap band-grid">
+      <h2>Four looks</h2>
+      <div>
+        <p>Paper (matching Glaze Clay) is the default. You can switch between four built-in themes at any time, and glass effects automatically drop back to flat tiles when battery is low or reduce-transparency is enabled.</p>
+        <ul class="swatches" aria-label="FlowDE themes">
+          <li><i style="background:#f1ece1"></i>Paper (default)</li>
+          <li><i style="background:#a9c2ff"></i>Liquid Glass</li>
+          <li><i style="background:#d8d8d4"></i>Minimalist</li>
+          <li><i style="background:#d9c8ff"></i>MaterialYou</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <section class="box">
-      <h2>Four Looks</h2>
-      <p>Paper (matching Glaze Clay) is the default. You can switch between four built-in themes at any time, and glass effects automatically drop back to flat tiles when battery is low or reduce-transparency is on.</p>
-      <ul class="swatches" aria-label="FlowDE themes">
-        <li><i style="background:#f1ece1"></i>Paper (default)</li>
-        <li><i style="background:#a9c2ff"></i>Liquid Glass</li>
-        <li><i style="background:#e3e3df"></i>Minimalist</li>
-        <li><i style="background:#d9c8ff"></i>MaterialYou</li>
-      </ul>
-    </section>
-
-    <section class="box">
+  <section class="band">
+    <div class="wrap band-grid">
       <h2>Status</h2>
-      <p>FlowDE is young and nothing has been released yet.</p>
-      <ul>
-        <li><strong>Exists:</strong> Rust service scaffold with unit tests, early Qt 6 shell prototype, and four theme profiles.</li>
-        <li><strong>In progress:</strong> Hardware integration on real devices, mobile compositor mode, and the local NoxalAi assistant.</li>
-        <li><strong>Not started:</strong> Flashable phone images, installers, and packaged releases.</li>
-      </ul>
-      <pre>git clone https://github.com/kilnorg/Glaze-mobile.git
+      <div>
+        <ul class="list">
+          <li><strong>Exists</strong><span>Rust service scaffold with unit tests, early Qt 6 shell prototype, and four theme profiles.</span></li>
+          <li><strong>In progress</strong><span>Hardware integration on real devices, mobile compositor mode, and the local NoxalAi assistant.</span></li>
+          <li><strong>Not started</strong><span>Flashable phone images, installers, and packaged releases.</span></li>
+        </ul>
+        <pre>git clone https://github.com/kilnorg/Glaze-mobile.git
 cd Glaze-mobile
 cargo test --workspace</pre>
-    </section>
-  </div>
-
-  <aside class="col">
-    <section class="box">
-      <h2>Source</h2>
-      <a class="side-btn" href="https://github.com/kilnorg/Glaze-mobile">Browse Source Code</a>
-      <a class="side-btn" href="https://glaze.mandrusia.tech/mobile/">Glaze Mobile Page</a>
-      <p class="muted" style="font-size: 13px;">MIT License. No trackers, cookies, or analytics on this site.</p>
-    </section>
-
-    <section class="box">
-      <h2>Details</h2>
-      <dl class="facts">
-        <dt>Stage</dt><dd>Early prototype</dd>
-        <dt>Shell</dt><dd>Qt 6 / QML</dd>
-        <dt>Services</dt><dd>Rust</dd>
-        <dt>License</dt><dd>MIT</dd>
-      </dl>
-    </section>
-
-    <section class="box">
-      <h2>Links</h2>
-      <ul class="links-list">
-        <li><a href="https://github.com/kilnorg/Glaze-mobile/blob/main/docs/ARCHITECTURE.md">Architecture docs</a></li>
-        <li><a href="https://glaze.mandrusia.tech/desktop/">GlazeDE desktop</a></li>
-        <li><a href="https://kiln.mandrusia.tech/Linux/">Kiln GNU/Linux</a></li>
-      </ul>
-    </section>
-  </aside>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <span>&copy; 2026 Kiln GNU/Linux &middot; MIT License.</span>
+    <span>&copy; 2026 Kiln GNU/Linux &middot; MIT License. No trackers or cookies.</span>
     <span>Liquid Glass is a trademark of Apple Inc.; FlowDE is an independent project.</span>
   </div>
 </footer>
