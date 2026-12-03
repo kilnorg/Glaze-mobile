@@ -14,11 +14,11 @@ The VM is a shared QEMU guest (load average about 5 to 8 during the runs), so
 | flowd | 1221 | | flow-settings | 1734 |
 | flow-apps | 1029 | | flow-store | 1029 |
 | flow-calendar | 1029 | | flow-theme | 1798 |
-| flow-camera | 965 | | kiln-desktop-mode | 1157 |
-| flow-clock | 1029 | | kiln-dm | 1798 |
-| flow-dlp | 1221 | | kiln-lock | 965 |
-| flow-haptics | 1606 | | kiln-notifs | 1606 |
-| flow-media | 1606 | | kiln-wall | 1093 |
+| flow-camera | 965 | | taoci-desktop-mode | 1157 |
+| flow-clock | 1029 | | taoci-dm | 1798 |
+| flow-dlp | 1221 | | taoci-lock | 965 |
+| flow-haptics | 1606 | | taoci-notifs | 1606 |
+| flow-media | 1606 | | taoci-wall | 1093 |
 | flow-net | 1670 | | noxal-ai | 1798 |
 | flow-power | 1799 | | | |
 
@@ -35,34 +35,34 @@ Seventeen daemons ran side by side for about 25 s in a private session bus
 | Daemon | RSS kB (after 20 s idle) | CPU ticks (1 tick = 10 ms) since start |
 |---|---:|---:|
 | flow-settings | 1734 | 0 |
-| kiln-notifs | 1606 | 2 |
+| taoci-notifs | 1606 | 2 |
 | flow-power | 1799 | 3 |
 | flow-sensors | 1606 | 5 |
 | flow-haptics | 1606 | 2 |
 | flow-net | 1670 | 2 |
 | flow-apps | 1029 | 2 |
 | flow-theme | 1798 | 3 |
-| kiln-wall | 1093 | 1 |
+| taoci-wall | 1093 | 1 |
 | flow-clock | 1029 | 1 |
 | flow-calendar | 1029 | 0 |
 | flow-media | 1606 | 5 |
-| kiln-desktop-mode | 1157 | 1 |
+| taoci-desktop-mode | 1157 | 1 |
 | flow-camera | 965 | 1 |
 | noxal-ai (mock backend) | 3280 | 3 |
-| kiln-dm | 1798 | 0 |
-| kiln-lock | 21904 (see below) | 67 |
+| taoci-dm | 1798 | 0 |
+| taoci-lock | 21904 (see below) | 67 |
 
-- All but kiln-lock are within the goal of < 6 MB RSS and show no measurable
+- All but taoci-lock are within the goal of < 6 MB RSS and show no measurable
   idle CPU (0 to 5 ticks including start-up and the requests of the evidence
   run). This is a short sample, not a power measurement: no battery or
   wake-up/power-meter test was possible in the VM.
-- **kiln-lock finding:** one argon2id hash (19 MiB) leaves 21.9 MB RSS because
+- **taoci-lock finding:** one argon2id hash (19 MiB) leaves 21.9 MB RSS because
   glibc raises its dynamic mmap threshold and keeps the freed buffer. With
   `MALLOC_MMAP_THRESHOLD_=131072` the same sequence ends at 2.4 MB RSS (peak
   during the hash stays about 21.6 MB). All packaged systemd units and `flowd`
   set `MALLOC_ARENA_MAX=1 MALLOC_MMAP_THRESHOLD_=131072 MALLOC_TRIM_THRESHOLD_=131072`.
   The 21.9 MB row above is from a manual start without those variables.
-- CPU of kiln-lock (67 ticks) is the three argon2id operations of the test
+- CPU of taoci-lock (67 ticks) is the three argon2id operations of the test
   (about 0.2 s each in this VM).
 - `flow-store` and `flow-dlp` (not autostarted; measured separately, idle for
   about 33 s after two rejected `dlp.add` jobs): flow-store RSS 2372 kB, 0 CPU

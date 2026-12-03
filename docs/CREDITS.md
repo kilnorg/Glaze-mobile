@@ -4,8 +4,8 @@
   role names (`canvas`, `surface`, `accent`, ...) in `crates/flow-theme/src/themes.rs`
   come from `glaze-design` (`crates/glaze-design/src/theme.rs`, "Glaze Clay"). The
   `Exec`/ipc patterns were read for ideas; no other Glaze code was copied.
-- **Kiln Store** (same author, `kiln-apps/kiln-store`): the apt/flatpak command
-  lines and the package model in `flow-store` mirror `kiln_store/backends.py`.
+- **Taoci Store** (same author, `taoci-apps/taoci-store`): the apt/flatpak command
+  lines and the package model in `flow-store` mirror `taoci_store/backends.py`.
 - **Algorithms**: civil-date conversion (`flow-common::time`) follows Howard
   Hinnant's public-domain `days_from_civil`/`civil_from_days`; SDF rounded
   rectangle formulas in the shader sketches are standard (Inigo Quilez style

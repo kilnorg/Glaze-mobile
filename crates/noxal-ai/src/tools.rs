@@ -123,7 +123,7 @@ pub fn to_request(c: &ToolCall) -> Result<(&'static str, &'static str, Value), T
                 return Err(ToolError::BadArgs("body too long".into()));
             }
             Ok((
-                "kiln-notifs",
+                "taoci-notifs",
                 "notify.post",
                 json!({"app": "Noxal", "summary": s, "body": b}),
             ))
@@ -280,7 +280,7 @@ mod tests {
     #[test]
     fn argument_validation() {
         assert_eq!(
-            to_request(&call("open_app", json!({"id": "org.kiln.Files.desktop"})))
+            to_request(&call("open_app", json!({"id": "org.taoci.Files.desktop"})))
                 .unwrap()
                 .1,
             "apps.launch"

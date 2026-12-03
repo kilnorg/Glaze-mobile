@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/flow-common", "crates/flow-settings", "crates/kiln-notifs", "crates/flow-apps", "crates/kiln-lock", "crates/flow-theme", "crates/flow-power", "crates/flow-sensors", "crates/flow-haptics", "crates/flow-net", "crates/flow-clock", "crates/flow-calendar", "crates/flow-camera", "crates/kiln-desktop-mode", "crates/flow-store", "crates/flow-media", "crates/flow-dlp", "crates/kiln-wall", "crates/kiln-dm", "crates/noxal-ai", "crates/flow-session", "crates/flow-cli"]
+members = ["crates/flow-common", "crates/flow-settings", "crates/taoci-notifs", "crates/flow-apps", "crates/taoci-lock", "crates/flow-theme", "crates/flow-power", "crates/flow-sensors", "crates/flow-haptics", "crates/flow-net", "crates/flow-clock", "crates/flow-calendar", "crates/flow-camera", "crates/taoci-desktop-mode", "crates/flow-store", "crates/flow-media", "crates/flow-dlp", "crates/taoci-wall", "crates/taoci-dm", "crates/noxal-ai", "crates/flow-session", "crates/flow-cli"]
 
 [workspace.package]
 version = "0.1.0"

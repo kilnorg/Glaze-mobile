@@ -1,6 +1,6 @@
 [package]
 name = "flow-store"
-description = "App catalogue backend: apt and Flatpak search/install/remove job queue (shares design with Kiln Store)"
+description = "App catalogue backend: apt and Flatpak search/install/remove job queue (shares design with Taoci Store)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

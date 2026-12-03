@@ -67,7 +67,7 @@ longest battery life.
 |---|---|---|
 | `liquid-glass` (default) | above | blur + lens at Full |
 | `minimalist` | white/black neutrals, one accent (text on accent picks black or white by contrast), 8 px radius, no shadow | flat |
-| `material-you` | dynamic colour from a seed (wallpaper dominant colour via kiln-wall, or the accent), 16 px radius | flat |
+| `material-you` | dynamic colour from a seed (wallpaper dominant colour via taoci-wall, or the accent), 16 px radius | flat |
 | `anthropic-design` | Glaze Clay: cream `#F3EFE6`/ink `#2B2926`, terracotta `#D97757`, 1 px hairlines, 5 px controls, zero-blur offset shadow | flat |
 
 All four emit the same colour roles (`canvas`, `surface`, `surface_raised`,

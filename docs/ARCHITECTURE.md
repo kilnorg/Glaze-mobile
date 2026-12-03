@@ -11,24 +11,24 @@ exists it is listed too.
 |---|---|---|---|
 | `flowd` (flow-session) | `flowd` | - | spawns/monitors all below |
 | `flow-settings` | `flow-settings` | session: `org.flowde.Settings1` | event source for theme, others |
-| `kiln-notifs` | `kiln-notifs` | session: owns `org.freedesktop.Notifications` | - |
+| `taoci-notifs` | `taoci-notifs` | session: owns `org.freedesktop.Notifications` | - |
 | `flow-power` | `flow-power` | system: UPower, power-profiles-daemon, logind | emits `power.changed` |
 | `flow-sensors` | `flow-sensors` | system: iio-sensor-proxy (+ IIO sysfs tilt) | emits `sensors.changed` |
 | `flow-haptics` | `flow-haptics` | session: feedbackd; sysfs vibrator | follows flow-power |
 | `flow-net` | `flow-net` | system: NetworkManager, ModemManager | - |
-| `kiln-lock` | `kiln-lock` | - | emits `lock.changed` |
+| `taoci-lock` | `taoci-lock` | - | emits `lock.changed` |
 | `flow-apps` | `flow-apps` | - | launches processes |
 | `flow-theme` | `flow-theme` | session: `org.flowde.Theme1` | follows settings, power, sensors |
-| `kiln-wall` | `kiln-wall` | - | pushes seed to flow-theme |
+| `taoci-wall` | `taoci-wall` | - | pushes seed to flow-theme |
 | `flow-clock` | `flow-clock` | - | `systemd-run --user` wake timers |
 | `flow-calendar` | `flow-calendar` | - | - |
 | `flow-media` | `flow-media` | session: MPRIS2 players | - |
 | `flow-camera` | `flow-camera` | - (portal TODO) | - |
 | `flow-store` | `flow-store` | - | apt-cache, pkexec apt-get, flatpak |
 | `flow-dlp` | `flow-dlp` | - | yt-dlp (optionally under bubblewrap) |
-| `kiln-desktop-mode` | `kiln-desktop-mode` | - (DRM sysfs) | follows flow-power; starts Glaze session |
+| `taoci-desktop-mode` | `taoci-desktop-mode` | - (DRM sysfs) | follows flow-power; starts Glaze session |
 | `noxal-ai` | `noxal-ai` | session: `org.flowde.Noxal1` | inference child process; tool calls to other daemons |
-| `kiln-dm` | `kiln-dm` | system: logind (read) | system service, see security |
+| `taoci-dm` | `taoci-dm` | system: logind (read) | system service, see security |
 
 ## IPC protocol (flow-common::ipc)
 
@@ -104,12 +104,12 @@ the interface theme (each theme only provides a default). Per-app overrides
 
 ## Security model
 
-- No root daemons except where unavoidable. Everything except `kiln-dm` runs as
-  the user. `kiln-dm` is the only component that will need root (PAM and
+- No root daemons except where unavoidable. Everything except `taoci-dm` runs as
+  the user. `taoci-dm` is the only component that will need root (PAM and
   starting a session as another user); today its PAM backend is a stub that
   refuses logins, so the shipped daemon holds only unprivileged logic.
 - Control sockets: private runtime directory (0700), socket 0600, so only the
-  owning user connects. Passcodes cross the socket in `kiln-lock`; that is
+  owning user connects. Passcodes cross the socket in `taoci-lock`; that is
   acceptable only because of those permissions. Do not expose these sockets
   through any proxy.
 - systemd user units (packaging/systemd/user) apply `NoNewPrivileges`,
@@ -126,7 +126,7 @@ the interface theme (each theme only provides a default). Per-app overrides
   llama.cpp CLI arguments are substituted per argument (noxal-ai).
 - Passcodes: argon2id (19 MiB, t=2, p=1), per-hash random salt, file mode 0600,
   lockout schedule after 5 failures, current passcode required to change it.
-  Locking is enforced by the compositor; kiln-lock is the authority it asks.
+  Locking is enforced by the compositor; taoci-lock is the authority it asks.
 - NoxalAi tools are an allowlist (open_app, set_setting, notify, timer,
   calendar_query), arguments validated, setting keys limited (no lock, power or
   security keys), each tool needs a permission (ask / allow / deny). Conversations
@@ -140,13 +140,13 @@ the interface theme (each theme only provides a default). Per-app overrides
 - Colour role names in `flow-theme` match `glaze-design` so a shared design crate
   can replace the theme tables; the `anthropic-design` theme carries Glaze Clay's
   palette (copied with credit, docs/CREDITS.md).
-- KilnDesktop: `kiln-desktop-mode` watches DRM connectors, applies the policy
+- TaociDesktop: `taoci-desktop-mode` watches DRM connectors, applies the policy
   (auto / ask / never), starts the configured Glaze session command on the
   external output and emits `desktop.input_redirect` for the compositor. The
-  phone shell keeps running. `kiln-dm` lists both sessions and records handover
+  phone shell keeps running. `taoci-dm` lists both sessions and records handover
   requests.
 - Shared services: Glaze can use the same `flow-*` sockets (settings, theme,
-  notifs, media). The Kiln Store app is intended to become a client of
+  notifs, media). The Taoci Store app is intended to become a client of
   `flow-store` (same data model and commands).
 
 ## Process supervision
