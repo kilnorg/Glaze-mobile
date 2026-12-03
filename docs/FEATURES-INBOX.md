@@ -11,14 +11,14 @@ Clock
 Media Player
 FlowDLP
 FlowStore
-KilnDesktop (like Dex)
+TaociDesktop (like Dex)
 NoxalAi (Assistant)
 Plan more
 Services:
-KilnLock
-KilnNotifs
-KilnDM
-KilnWall
+TaociLock
+TaociNotifs
+TaociDM
+TaociWall
 NoxalAi (based on Qwen)
 
 
@@ -37,11 +37,11 @@ Appended by the backend agent; the lines above are the user's and are untouched.
 | Clock | `flow-clock` |
 | Media Player | `flow-media` (MPRIS2 aggregator, media keys) |
 | FlowDLP | `flow-dlp` (yt-dlp style download service; drives the yt-dlp binary) |
-| FlowStore | `flow-store` (apt and Flatpak jobs, shares design with Kiln Store) |
-| KilnDesktop (like Dex) | `kiln-desktop-mode` |
+| FlowStore | `flow-store` (apt and Flatpak jobs, shares design with Taoci Store) |
+| TaociDesktop (like Dex) | `taoci-desktop-mode` |
 | NoxalAi (Assistant), NoxalAi (based on Qwen) | `noxal-ai` |
-| KilnLock | `kiln-lock` |
-| KilnNotifs | `kiln-notifs` |
-| KilnDM | `kiln-dm` (display manager backend, confirmed meaning) |
-| KilnWall | `kiln-wall` |
+| TaociLock | `taoci-lock` |
+| TaociNotifs | `taoci-notifs` |
+| TaociDM | `taoci-dm` (display manager backend, confirmed meaning) |
+| TaociWall | `taoci-wall` |
 | Plan more | not planned yet; see report "Questions" |

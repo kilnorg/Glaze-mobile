@@ -6,24 +6,24 @@ use serde_json::{json, Value};
 pub const DAEMONS: &[&str] = &[
     "flowd",
     "flow-settings",
-    "kiln-notifs",
+    "taoci-notifs",
     "flow-power",
     "flow-sensors",
     "flow-haptics",
     "flow-net",
-    "kiln-lock",
+    "taoci-lock",
     "flow-apps",
     "flow-theme",
-    "kiln-wall",
+    "taoci-wall",
     "flow-clock",
     "flow-calendar",
     "flow-media",
-    "kiln-desktop-mode",
+    "taoci-desktop-mode",
     "flow-camera",
     "flow-store",
     "flow-dlp",
     "noxal-ai",
-    "kiln-dm",
+    "taoci-dm",
 ];
 
 #[derive(Debug, PartialEq)]
@@ -112,29 +112,29 @@ pub fn parse(args: &[String]) -> Result<Cmd, String> {
             _ => Err("usage: flow settings get|set|reset|list|export|import".into()),
         },
         ["notify", rest @ ..] => match rest {
-            ["send", s] => call("kiln-notifs", "notify.post", json!({"summary": s})),
+            ["send", s] => call("taoci-notifs", "notify.post", json!({"summary": s})),
             ["send", s, b] => call(
-                "kiln-notifs",
+                "taoci-notifs",
                 "notify.post",
                 json!({"summary": s, "body": b}),
             ),
-            ["list"] => call("kiln-notifs", "notify.list", Value::Null),
-            ["groups"] => call("kiln-notifs", "notify.groups", Value::Null),
-            ["history"] => call("kiln-notifs", "notify.history", json!({})),
+            ["list"] => call("taoci-notifs", "notify.list", Value::Null),
+            ["groups"] => call("taoci-notifs", "notify.groups", Value::Null),
+            ["history"] => call("taoci-notifs", "notify.history", json!({})),
             ["dismiss", id] => call(
-                "kiln-notifs",
+                "taoci-notifs",
                 "notify.dismiss",
                 json!({"id": id.parse::<u32>().map_err(|e| e.to_string())?}),
             ),
-            ["clear"] => call("kiln-notifs", "notify.clear", Value::Null),
-            ["dnd"] => call("kiln-notifs", "notify.dnd.get", Value::Null),
+            ["clear"] => call("taoci-notifs", "notify.clear", Value::Null),
+            ["dnd"] => call("taoci-notifs", "notify.dnd.get", Value::Null),
             ["dnd", "for", m] => call(
-                "kiln-notifs",
+                "taoci-notifs",
                 "notify.dnd.set",
                 json!({"mode": "for", "minutes": m.parse::<u64>().map_err(|e| e.to_string())?}),
             ),
             ["dnd", s @ ("on" | "off")] => {
-                call("kiln-notifs", "notify.dnd.set", json!({"mode": s}))
+                call("taoci-notifs", "notify.dnd.set", json!({"mode": s}))
             }
             _ => Err("usage: flow notify send|list|groups|history|dismiss|clear|dnd".into()),
         },
@@ -209,12 +209,12 @@ pub fn parse(args: &[String]) -> Result<Cmd, String> {
             _ => Err("usage: flow apps list|launch|recent|frequent|running".into()),
         },
         ["lock", rest @ ..] => match rest {
-            [] | ["status"] => call("kiln-lock", "lock.status", Value::Null),
-            ["lock"] => call("kiln-lock", "lock.lock", Value::Null),
-            ["unlock", p] => call("kiln-lock", "lock.unlock", json!({"pin": p})),
-            ["set-pin", n] => call("kiln-lock", "lock.set_passcode", json!({"new": n})),
+            [] | ["status"] => call("taoci-lock", "lock.status", Value::Null),
+            ["lock"] => call("taoci-lock", "lock.lock", Value::Null),
+            ["unlock", p] => call("taoci-lock", "lock.unlock", json!({"pin": p})),
+            ["set-pin", n] => call("taoci-lock", "lock.set_passcode", json!({"new": n})),
             ["set-pin", n, c] => call(
-                "kiln-lock",
+                "taoci-lock",
                 "lock.set_passcode",
                 json!({"new": n, "current": c}),
             ),
@@ -225,8 +225,8 @@ pub fn parse(args: &[String]) -> Result<Cmd, String> {
         ["media", "players"] => call("flow-media", "media.players", Value::Null),
         ["media", "active"] => call("flow-media", "media.active", Value::Null),
         ["media", "key", k] => call("flow-media", "media.key", json!({"key": k})),
-        ["wall", "get"] => call("kiln-wall", "wall.get", Value::Null),
-        ["wall", "next"] => call("kiln-wall", "wall.next", Value::Null),
+        ["wall", "get"] => call("taoci-wall", "wall.get", Value::Null),
+        ["wall", "next"] => call("taoci-wall", "wall.next", Value::Null),
         ["clock"] | ["clock", "list"] => call("flow-clock", "clock.list", Value::Null),
         ["clock", "timer", s] => call(
             "flow-clock",
@@ -293,7 +293,7 @@ mod tests {
         );
         assert!(matches!(p("theme css vars").unwrap(), Cmd::CallText { .. }));
         assert!(
-            matches!(p("lock unlock 1234").unwrap(), Cmd::Call { daemon, .. } if daemon == "kiln-lock")
+            matches!(p("lock unlock 1234").unwrap(), Cmd::Call { daemon, .. } if daemon == "taoci-lock")
         );
         assert!(
             matches!(p("haptic tap").unwrap(), Cmd::Call { daemon, .. } if daemon == "flow-haptics")

@@ -20,7 +20,7 @@ Item {
             color: Theme.onWall; font.pixelSize: 112; font.weight: Theme.serif === "Inter" ? Font.Thin : Font.Light; font.family: Theme.serif }
     }
 
-    // notifications from kiln-notifs (mock model until the daemon exists)
+    // notifications from taoci-notifs (mock model until the daemon exists)
     ListView {
         id: nl
         anchors { top: clock.bottom; topMargin: 34; left: parent.left; right: parent.right; leftMargin: 16; rightMargin: 16 }

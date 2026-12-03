@@ -10,7 +10,7 @@ a Qt 6/QML shell prototype (`shell/`) and a nested Smithay mobile compositor
 Goals: optimised for a phone (tiny daemons, idle means idle), Windows Phone-inspired
 Start tiles in Glaze Clay colours (dark by default), optional Liquid Glass visuals (see
 [docs/liquid-glass.md](docs/liquid-glass.md)) and the other themes, and a clean crossover with
-[GlazeDE](https://github.com/kilnorg/GlazeDE) (the desktop sibling; KilnDesktop hands
+[GlazeDE](https://github.com/taocilinux/GlazeDE) (the desktop sibling; TaociDesktop hands
 over to it when a phone is docked).
 
 ## Status
@@ -25,11 +25,11 @@ list and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design.
 |---|---|
 | `flow-common` | config (versioned TOML), paths, logging, JSON-lines IPC, health, time helpers |
 | `flow-session` (`flowd`) | supervisor with dependency order and restart backoff |
-| `kiln-notifs` | `org.freedesktop.Notifications`, DND, grouping, history |
-| `kiln-lock` | lock state machine, argon2id passcode, biometric hook |
-| `kiln-dm` | display-manager backend (sessions, autologin policy, greeter state machine) |
-| `kiln-wall` | wallpaper service, rotation, dominant colour seed |
-| `kiln-desktop-mode` | KilnDesktop: dock detection and Glaze handover |
+| `taoci-notifs` | `org.freedesktop.Notifications`, DND, grouping, history |
+| `taoci-lock` | lock state machine, argon2id passcode, biometric hook |
+| `taoci-dm` | display-manager backend (sessions, autologin policy, greeter state machine) |
+| `taoci-wall` | wallpaper service, rotation, dominant colour seed |
+| `taoci-desktop-mode` | TaociDesktop: dock detection and Glaze handover |
 | `noxal-ai` | local Qwen-based assistant with safe tool layer |
 | `flow-power` / `flow-net` / `flow-sensors` / `flow-haptics` | hardware services |
 | `flow-settings` | typed settings store with schema |
@@ -72,6 +72,6 @@ MIT licensed. `flow-dlp` drives third-party tools (yt-dlp); users are
 responsible for having the right to download content and for each site's terms
 of service and local law.
 
-## Maintained by Kiln GNU/Linux
+## Maintained by Taoci GNU/Linux
 
-Part of [Kiln GNU/Linux](https://kiln.mandrusia.tech/). See the [GitHub organisation](https://github.com/kilnorg) for related projects.
+Part of [Taoci GNU/Linux](https://taocilinux.org/). See the [GitHub organisation](https://github.com/taocilinux) for related projects.

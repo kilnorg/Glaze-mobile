@@ -35,23 +35,23 @@ fn u(name: &str, after: &[&str], autostart: bool) -> Unit {
 pub fn default_units() -> Vec<Unit> {
     vec![
         u("flow-settings", &[], true),
-        u("kiln-notifs", &[], true),
+        u("taoci-notifs", &[], true),
         u("flow-power", &[], true),
         u("flow-sensors", &[], true),
         u("flow-haptics", &["flow-power"], true),
         u("flow-net", &[], true),
-        u("kiln-lock", &[], true),
+        u("taoci-lock", &[], true),
         u("flow-apps", &[], true),
         u(
             "flow-theme",
             &["flow-settings", "flow-power", "flow-sensors"],
             true,
         ),
-        u("kiln-wall", &["flow-settings", "flow-theme"], true),
+        u("taoci-wall", &["flow-settings", "flow-theme"], true),
         u("flow-clock", &[], true),
         u("flow-calendar", &[], true),
         u("flow-media", &[], true),
-        u("kiln-desktop-mode", &["flow-power"], true),
+        u("taoci-desktop-mode", &["flow-power"], true),
         u("flow-camera", &[], false),
         u("flow-store", &[], false),
         u("flow-dlp", &[], false),
@@ -230,7 +230,7 @@ mod tests {
         assert_eq!(o.len(), units.len());
         let pos = |n: &str| o.iter().position(|x| x == n).unwrap();
         assert!(pos("flow-settings") < pos("flow-theme"));
-        assert!(pos("flow-theme") < pos("kiln-wall"));
+        assert!(pos("flow-theme") < pos("taoci-wall"));
         assert!(pos("flow-power") < pos("flow-haptics"));
     }
 
@@ -256,7 +256,7 @@ mod tests {
 
     #[test]
     fn closure_pulls_dependencies() {
-        let c = closure(&default_units(), "kiln-wall").unwrap();
+        let c = closure(&default_units(), "taoci-wall").unwrap();
         assert_eq!(
             c,
             vec![
@@ -264,7 +264,7 @@ mod tests {
                 "flow-power",
                 "flow-sensors",
                 "flow-theme",
-                "kiln-wall"
+                "taoci-wall"
             ]
         );
         assert!(closure(&default_units(), "nope").is_err());

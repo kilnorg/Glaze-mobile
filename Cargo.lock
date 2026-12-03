@@ -606,7 +606,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "kiln-desktop-mode"
+name = "taoci-desktop-mode"
 version = "0.1.0"
 dependencies = [
  "flow-common",
@@ -617,7 +617,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "kiln-dm"
+name = "taoci-dm"
 version = "0.1.0"
 dependencies = [
  "flow-common",
@@ -629,7 +629,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "kiln-lock"
+name = "taoci-lock"
 version = "0.1.0"
 dependencies = [
  "argon2",
@@ -642,7 +642,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "kiln-notifs"
+name = "taoci-notifs"
 version = "0.1.0"
 dependencies = [
  "flow-common",
@@ -654,7 +654,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "kiln-wall"
+name = "taoci-wall"
 version = "0.1.0"
 dependencies = [
  "flow-common",

@@ -52,7 +52,7 @@ description = "Dynamic colour contrast level"
 type = "string"
 default = "#6750a4"
 pattern = "hex_color"
-description = "Seed colour for dynamic colour (kiln-wall writes it when seed_from_wallpaper is on)"
+description = "Seed colour for dynamic colour (taoci-wall writes it when seed_from_wallpaper is on)"
 
 [appearance.seed_from_wallpaper]
 type = "bool"

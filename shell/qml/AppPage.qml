@@ -123,7 +123,7 @@ Item {
         Item {
             Flickable { anchors.fill: parent; anchors.margins: 20; contentHeight: te.height; clip: true
                 TextEdit { id: te; width: parent.width; height: Math.max(implicitHeight, 400); color: Theme.text; font.pixelSize: 17; font.family: Theme.serif; wrapMode: TextEdit.Wrap
-                    text: "Kiln shell ideas\n\n- flat paper surfaces\n- glass only for icons\n"; selectByMouse: true } }
+                    text: "Taoci shell ideas\n\n- flat paper surfaces\n- glass only for icons\n"; selectByMouse: true } }
         } }
     Component { id: settingsC
         Column {

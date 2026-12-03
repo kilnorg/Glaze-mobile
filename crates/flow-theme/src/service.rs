@@ -208,14 +208,14 @@ mod tests {
         assert_eq!(tk.theme, ThemeKind::AnthropicDesign);
         assert_eq!(pack, "hicolor"); // glaze-ink not installed in an empty registry
         t.overrides.insert(
-            "org.kiln.Store".into(),
+            "org.taoci.Store".into(),
             AppOverride {
                 theme: Some(ThemeKind::MaterialYou),
                 ..Default::default()
             },
         );
         assert_eq!(
-            t.tokens_for(Some("org.kiln.Store"), 2).0.theme,
+            t.tokens_for(Some("org.taoci.Store"), 2).0.theme,
             ThemeKind::MaterialYou
         );
         assert_eq!(

@@ -1,6 +1,6 @@
 //! Package backends: apt (read via apt-cache/dpkg-query, privileged steps via
-//! pkexec) and Flatpak (CLI). Same model and command lines as the Kiln Store
-//! app (kiln-apps/kiln-store, `kiln_store/backends.py`), so
+//! pkexec) and Flatpak (CLI). Same model and command lines as the Taoci Store
+//! app (taoci-apps/taoci-store, `taoci_store/backends.py`), so
 //! the app can later become a thin client of this daemon.
 //! PackageKit is a possible later backend (TODO(feature)).
 
@@ -320,7 +320,7 @@ mod tests {
     }
 
     #[test]
-    fn commands_match_kiln_store() {
+    fn commands_match_taoci_store() {
         let c = command_for(Action::Install, &apt("cowsay")).unwrap();
         assert_eq!(
             c.join(" "),

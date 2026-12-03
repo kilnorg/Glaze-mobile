@@ -6,8 +6,8 @@
 #include <QTimer>
 #include <QVariantMap>
 
-// Notifications: mock by default; kiln-notifs bridge TODO (D-Bus org.freedesktop.Notifications
-// served by agent F's kiln-notifs). Set FLOWDE_MOCK=0 once that service exists.
+// Notifications: mock by default; taoci-notifs bridge TODO (D-Bus org.freedesktop.Notifications
+// served by agent F's taoci-notifs). Set FLOWDE_MOCK=0 once that service exists.
 class NotifModel : public QAbstractListModel {
     Q_OBJECT
 public:

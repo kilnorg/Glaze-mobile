@@ -159,7 +159,7 @@ fn dispatch(sh: &Shared, m: &str, p: Value) -> ipc::RpcResult {
             Ok(Value::Bool(true))
         }
         "theme.set_seed" => {
-            // kiln-wall pushes the wallpaper's dominant colour here.
+            // taoci-wall pushes the wallpaper's dominant colour here.
             let p: SeedP = ipc::params(p)?;
             if !sh
                 .svc
