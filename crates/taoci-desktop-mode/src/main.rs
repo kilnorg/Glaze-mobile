@@ -6,12 +6,12 @@
 use flow_common::daemon::now_s;
 use flow_common::events::{PowerSnapshot, EV_POWER};
 use flow_common::ipc::{self, EventBus, RpcError};
-use taoci_desktop_mode::*;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
+use taoci_desktop_mode::*;
 
 #[derive(Serialize, Deserialize)]
 #[serde(default)]

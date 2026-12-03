@@ -2,11 +2,11 @@
 //! read-only logind view. `dm.login` is refused until a PAM backend exists.
 
 use flow_common::ipc::{self, EventBus, RpcError};
-use taoci_dm::*;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::path::Path;
 use std::sync::{Arc, Mutex};
+use taoci_dm::*;
 
 #[zbus::proxy(
     interface = "org.freedesktop.login1.Manager",

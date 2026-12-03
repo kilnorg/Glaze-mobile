@@ -2,11 +2,11 @@
 
 use flow_common::events::EV_LOCK;
 use flow_common::ipc::{self, boxed, EventBus, Handler, RpcError};
-use taoci_lock::passcode::{Params, PasscodeStore};
-use taoci_lock::{LockMachine, NoBiometric, Reason};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::sync::{Arc, Mutex};
+use taoci_lock::passcode::{Params, PasscodeStore};
+use taoci_lock::{LockMachine, NoBiometric, Reason};
 
 const NAME: &str = "taoci-lock";
 

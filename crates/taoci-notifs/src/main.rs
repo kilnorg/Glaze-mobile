@@ -3,11 +3,11 @@
 
 use flow_common::events::EV_NOTIFY;
 use flow_common::ipc::{self, boxed, EventBus, Handler, RpcError};
-use taoci_notifs::{Dnd, NewNotification, Store, Urgency};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
+use taoci_notifs::{Dnd, NewNotification, Store, Urgency};
 use zbus::zvariant::OwnedValue;
 
 const NAME: &str = "taoci-notifs";
